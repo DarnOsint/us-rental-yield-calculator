@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US Rental Yield Calculator 2025 — Cap Rate, Cash-on-Cash & NOI</title>
+
+  <!-- SEO Meta -->
+  <meta name="description" content="Free US rental yield calculator for 2025. Calculate cap rate, net yield, gross yield, NOI, cash-on-cash return, GRM, and the 1% rule for any US investment property. Supports all 50 states, SFR, condo, and multi-family." />
+  <meta name="keywords" content="rental yield calculator, cap rate calculator, cash-on-cash return, NOI calculator, gross rent multiplier, 1% rule, investment property, real estate calculator, US property tax by state, SFR, condo, multi-family" />
+  <meta name="author" content="DarnOsint" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="US Rental Yield Calculator 2025 — Investment Property Returns" />
+  <meta property="og:description" content="Calculate cap rate, net yield, cash-on-cash return, NOI, GRM, and depreciation tax benefit for any US rental property. Free, no signup." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://DarnOsint.github.io/us-rental-yield-calculator" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="US Rental Yield Calculator 2025" />
+  <meta name="twitter:description" content="Free cap rate, net yield, and cash-on-cash calculator for US rental properties." />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "US Rental Yield Calculator 2025",
+    "url": "https://DarnOsint.github.io/us-rental-yield-calculator",
+    "description": "Free US rental yield and cap rate calculator for investment properties.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>US Rental Yield Calculator <span class="year-badge">2025</span></h1>
+      <p class="tagline">Cap Rate · Net Yield · Cash-on-Cash · NOI · GRM · 1% Rule · Depreciation</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Donation Banner -->
+    <div class="donate-banner" id="donateBanner">
+      <button class="close-banner" id="closeBanner" aria-label="Close">&times;</button>
+      <span class="donate-heart">💖</span>
+      <div class="donate-text">
+        <strong>This tool is 100% free.</strong> If it saved you time or money, consider a small donation to keep it running!
+        <div class="donate-addresses">
+          <span><strong>BTC:</strong> <code>bc1pzwa89e05x3ym25729tdduc0t77ktpe2xf24mwlw6ryamx3dz6v9q478eul</code></span>
+          <span><strong>SOL:</strong> <code>DScse4Skd1JpW3sc7RrdMeJdZVkUpXw6X98B28Uv9Gmp</code></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-layout">
+
+      <!-- ===== LEFT PANEL: INPUTS ===== -->
+      <section class="panel inputs-panel" aria-label="Calculator Inputs">
+
+        <!-- Property Details -->
+        <div class="card">
+          <h2 class="card-title">Property Details</h2>
+
+          <div class="field-group">
+            <label for="purchasePrice">Purchase Price ($)</label>
+            <div class="input-prefix">
+              <span class="prefix">$</span>
+              <input type="number" id="purchasePrice" value="300000" min="0" step="1000" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="monthlyRent">Monthly Rent ($)</label>
+            <div class="input-prefix">
+              <span class="prefix">$</span>
+              <input type="number" id="monthlyRent" value="2000" min="0" step="50" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="stateSelect">State</label>
+            <select id="stateSelect">
+              <option value="AL">Alabama — 0.41%</option>
+              <option value="AK">Alaska — 1.04%</option>
+              <option value="AZ">Arizona — 0.63%</option>
+              <option value="AR">Arkansas — 0.61%</option>
+              <option value="CA">California — 0.71%</option>
+              <option value="CO">Colorado — 0.51%</option>
+              <option value="CT">Connecticut — 1.79%</option>
+              <option value="DE">Delaware — 0.57%</option>
+              <option value="FL">Florida — 0.89%</option>
+              <option value="GA">Georgia — 0.92%</option>
+              <option value="HI">Hawaii — 0.28%</option>
+              <option value="ID">Idaho — 0.69%</option>
+              <option value="IL">Illinois — 2.05%</option>
+              <option value="IN">Indiana — 0.85%</option>
+              <option value="IA">Iowa — 1.57%</option>
+              <option value="KS">Kansas — 1.41%</option>
+              <option value="KY">Kentucky — 0.86%</option>
+              <option value="LA">Louisiana — 0.55%</option>
+              <option value="ME">Maine — 1.09%</option>
+              <option value="MD">Maryland — 1.09%</option>
+              <option value="MA">Massachusetts — 1.20%</option>
+              <option value="MI">Michigan — 1.54%</option>
+              <option value="MN">Minnesota — 1.12%</option>
+              <option value="MS">Mississippi — 0.65%</option>
+              <option value="MO">Missouri — 0.97%</option>
+              <option value="MT">Montana — 0.84%</option>
+              <option value="NE">Nebraska — 1.73%</option>
+              <option value="NV">Nevada — 0.60%</option>
+              <option value="NH">New Hampshire — 2.18%</option>
+              <option value="NJ">New Jersey — 2.23%</option>
+              <option value="NM">New Mexico — 0.80%</option>
+              <option value="NY">New York — 1.72%</option>
+              <option value="NC">North Carolina — 0.84%</option>
+              <option value="ND">North Dakota — 0.98%</option>
+              <option value="OH">Ohio — 1.53%</option>
+              <option value="OK">Oklahoma — 0.90%</option>
+              <option value="OR">Oregon — 0.97%</option>
+              <option value="PA">Pennsylvania — 1.58%</option>
+              <option value="RI">Rhode Island — 1.63%</option>
+              <option value="SC">South Carolina — 0.57%</option>
+              <option value="SD">South Dakota — 1.31%</option>
+              <option value="TN">Tennessee — 0.71%</option>
+              <option value="TX" selected>Texas — 1.60%</option>
+              <option value="UT">Utah — 0.63%</option>
+              <option value="VT">Vermont — 1.90%</option>
+              <option value="VA">Virginia — 0.82%</option>
+              <option value="WA">Washington — 0.98%</option>
+              <option value="WV">West Virginia — 0.58%</option>
+              <option value="WI">Wisconsin — 1.85%</option>
+              <option value="WY">Wyoming — 0.61%</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="propertyType">Property Type</label>
+            <select id="propertyType">
+              <option value="sfr">Single-Family Residence (SFR)</option>
+              <option value="condo">Condo</option>
+              <option value="multi">Multi-Family (2–4 Units)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Annual Expenses -->
+        <div class="card">
+          <h2 class="card-title">Annual Expenses</h2>
+          <p class="card-hint">State property tax rate is auto-filled. Adjust any field manually.</p>
+
+          <div class="field-group">
+            <label for="propTaxRate">
+              Property Tax Rate (%)
+              <span class="badge badge-auto">Auto</span>
+            </label>
+            <div class="input-suffix">
+              <input type="number" id="propTaxRate" value="1.60" min="0" step="0.01" />
+              <span class="suffix">%</span>
+            </div>
+            <div class="field-note" id="propTaxNote">Texas state average: 1.60%</div>
+          </div>
+
+          <div class="field-group" id="hoaGroup">
+            <label for="hoaFees">HOA Fees ($/month)</label>
+            <div class="input-prefix">
+              <span class="prefix">$</span>
+              <input type="number" id="hoaFees" value="0" min="0" step="10" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="mgmtRate">
+              Property Management (% of gross rent)
+              <span class="badge">8–10%</span>
+            </label>
+            <div class="input-suffix">
+              <input type="number" id="mgmtRate" value="9" min="0" max="100" step="0.5" />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="insurance">Annual Insurance ($)
+              <span class="badge">~$1,500–$3,000</span>
+            </label>
+            <div class="input-prefix">
+              <span class="prefix">$</span>
+              <input type="number" id="insurance" value="2000" min="0" step="100" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="maintRate">
+              Maintenance (% of property value/yr)
+              <span class="badge">~1%</span>
+            </label>
+            <div class="input-suffix">
+              <input type="number" id="maintRate" value="1" min="0" max="100" step="0.1" />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="vacancyRate">
+              Vacancy Rate (% of gross rent)
+              <span class="badge">5–8%</span>
+            </label>
+            <div class="input-suffix">
+              <input type="number" id="vacancyRate" value="6" min="0" max="100" step="0.5" />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="capexRate">
+              CapEx Reserve (% of gross rent)
+              <span class="badge">5–10%</span>
+            </label>
+            <div class="input-suffix">
+              <input type="number" id="capexRate" value="7" min="0" max="100" step="0.5" />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Financing -->
+        <div class="card">
+          <h2 class="card-title">Financing</h2>
+
+          <div class="field-group">
+            <label for="downPayment">Down Payment (%)</label>
+            <div class="input-suffix">
+              <input type="number" id="downPayment" value="20" min="0" max="100" step="0.5" />
+              <span class="suffix">%</span>
+            </div>
+            <div class="field-note" id="downPaymentDollar">= $60,000 cash down</div>
+          </div>
+
+          <div class="field-group">
+            <label for="interestRate">Interest Rate (%)</label>
+            <div class="input-suffix">
+              <input type="number" id="interestRate" value="7.0" min="0" max="30" step="0.05" />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="loanTerm">Loan Term (years)</label>
+            <select id="loanTerm">
+              <option value="30" selected>30 years</option>
+              <option value="20">20 years</option>
+              <option value="15">15 years</option>
+              <option value="10">10 years</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="closingCosts">Closing Costs ($)
+              <span class="badge">~2–5%</span>
+            </label>
+            <div class="input-prefix">
+              <span class="prefix">$</span>
+              <input type="number" id="closingCosts" value="6000" min="0" step="500" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Tax / Depreciation -->
+        <div class="card">
+          <h2 class="card-title">Depreciation Tax Benefit</h2>
+          <p class="card-hint">IRS 27.5-year straight-line schedule for residential rental.</p>
+
+          <div class="field-group">
+            <label for="marginalRate">Your Marginal Tax Rate (%)</label>
+            <div class="input-suffix">
+              <input type="number" id="marginalRate" value="24" min="0" max="50" step="1" />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="landValue">Land Value (% of purchase price)
+              <span class="badge">~20%</span>
+            </label>
+            <div class="input-suffix">
+              <input type="number" id="landValue" value="20" min="0" max="80" step="1" />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-calculate" id="calculateBtn">Calculate Returns</button>
+
+      </section>
+
+      <!-- ===== RIGHT PANEL: RESULTS ===== -->
+      <section class="panel results-panel" aria-label="Results" id="resultsPanel">
+
+        <!-- One-Percent Rule Banner -->
+        <div class="rule-banner" id="ruleBanner">
+          <div class="rule-icon" id="ruleIcon">—</div>
+          <div class="rule-text">
+            <strong>1% Rule:</strong>
+            <span id="ruleDesc">Enter values and calculate.</span>
+          </div>
+          <div class="rule-ratio" id="ruleRatio"></div>
+        </div>
+
+        <!-- Key Metrics Grid -->
+        <div class="metrics-grid">
+
+          <div class="metric-card metric-primary">
+            <div class="metric-label">Gross Yield</div>
+            <div class="metric-value" id="grossYield">—</div>
+            <div class="metric-sub">Annual rent / purchase price</div>
+          </div>
+
+          <div class="metric-card metric-primary">
+            <div class="metric-label">Net Yield</div>
+            <div class="metric-value" id="netYield">—</div>
+            <div class="metric-sub">NOI / purchase price</div>
+          </div>
+
+          <div class="metric-card metric-primary">
+            <div class="metric-label">Cap Rate</div>
+            <div class="metric-value" id="capRate">—</div>
+            <div class="metric-sub">NOI / purchase price (unlevered)</div>
+          </div>
+
+          <div class="metric-card metric-primary">
+            <div class="metric-label">Cash-on-Cash Return</div>
+            <div class="metric-value" id="cocReturn">—</div>
+            <div class="metric-sub">Annual cash flow / total cash invested</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-label">NOI (Net Operating Income)</div>
+            <div class="metric-value metric-value-md" id="noi">—</div>
+            <div class="metric-sub">Annual income after all operating expenses</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-label">GRM</div>
+            <div class="metric-value metric-value-md" id="grm">—</div>
+            <div class="metric-sub">Purchase price / annual gross rent</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-label">Monthly Cash Flow (pre-mortgage)</div>
+            <div class="metric-value metric-value-md" id="cfPreMortgage">—</div>
+            <div class="metric-sub">Monthly NOI</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-label">Monthly Cash Flow (after mortgage)</div>
+            <div class="metric-value metric-value-md" id="cfPostMortgage">—</div>
+            <div class="metric-sub">After principal &amp; interest payment</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-label">Monthly Mortgage (P&amp;I)</div>
+            <div class="metric-value metric-value-md" id="mortgagePayment">—</div>
+            <div class="metric-sub">Principal &amp; interest only</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-label">Depreciation Tax Benefit</div>
+            <div class="metric-value metric-value-md" id="deprBenefit">—</div>
+            <div class="metric-sub">Annual tax savings from 27.5-yr depreciation</div>
+          </div>
+
+        </div>
+
+        <!-- Expense Breakdown -->
+        <div class="card breakdown-card">
+          <h2 class="card-title">Annual Expense Breakdown</h2>
+          <table class="breakdown-table" id="breakdownTable">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Annual ($)</th>
+                <th>Monthly ($)</th>
+                <th>% of Gross Rent</th>
+              </tr>
+            </thead>
+            <tbody id="breakdownBody">
+              <tr><td colspan="4" class="empty-row">Calculate to see breakdown</td></tr>
+            </tbody>
+            <tfoot id="breakdownFoot"></tfoot>
+          </table>
+        </div>
+
+        <!-- Income Summary -->
+        <div class="card breakdown-card">
+          <h2 class="card-title">Income &amp; Return Summary</h2>
+          <table class="breakdown-table" id="summaryTable">
+            <tbody id="summaryBody">
+              <tr><td colspan="2" class="empty-row">Calculate to see summary</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interpretation Guide -->
+        <div class="card guide-card">
+          <h2 class="card-title">How to Read Your Results</h2>
+          <div class="guide-grid">
+            <div class="guide-item">
+              <div class="guide-metric">Cap Rate</div>
+              <div class="guide-ranges">
+                <span class="range-bad">&lt; 4% — Weak</span>
+                <span class="range-ok">4–6% — Acceptable</span>
+                <span class="range-good">6–8% — Good</span>
+                <span class="range-great">&gt; 8% — Excellent</span>
+              </div>
+            </div>
+            <div class="guide-item">
+              <div class="guide-metric">Gross Yield</div>
+              <div class="guide-ranges">
+                <span class="range-bad">&lt; 5% — Weak</span>
+                <span class="range-ok">5–7% — Acceptable</span>
+                <span class="range-good">7–10% — Good</span>
+                <span class="range-great">&gt; 10% — Excellent</span>
+              </div>
+            </div>
+            <div class="guide-item">
+              <div class="guide-metric">Cash-on-Cash</div>
+              <div class="guide-ranges">
+                <span class="range-bad">&lt; 4% — Below par</span>
+                <span class="range-ok">4–8% — Acceptable</span>
+                <span class="range-good">8–12% — Good</span>
+                <span class="range-great">&gt; 12% — Strong</span>
+              </div>
+            </div>
+            <div class="guide-item">
+              <div class="guide-metric">GRM</div>
+              <div class="guide-ranges">
+                <span class="range-great">&lt; 8 — Great deal</span>
+                <span class="range-good">8–12 — Good</span>
+                <span class="range-ok">12–16 — Marginal</span>
+                <span class="range-bad">&gt; 16 — Expensive</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- SEO Content Block -->
+    <section class="seo-content">
+      <h2>About This Calculator</h2>
+      <p>This free US rental yield calculator helps real estate investors evaluate any residential rental property in the United States. Whether you're analyzing a single-family residence (SFR), a condo, or a small multi-family (2–4 units), this tool computes all the metrics professional investors use: <strong>gross yield, net yield, cap rate, cash-on-cash return, NOI, GRM, and the 1% rule</strong>.</p>
+      <p>Property tax rates are pre-loaded for all 50 states using the latest state-average effective rates. Adjust any input manually for your specific property. The calculator also models the <strong>IRS 27.5-year straight-line depreciation</strong> benefit, which can significantly improve after-tax returns for high-bracket investors.</p>
+      <h3>Key Formulas Used</h3>
+      <ul>
+        <li><strong>Gross Yield</strong> = (Annual Gross Rent / Purchase Price) × 100</li>
+        <li><strong>NOI</strong> = Effective Gross Income − All Operating Expenses</li>
+        <li><strong>Cap Rate</strong> = (NOI / Purchase Price) × 100</li>
+        <li><strong>Net Yield</strong> = Cap Rate (same formula, unlevered)</li>
+        <li><strong>Cash-on-Cash Return</strong> = (Annual Pre-Tax Cash Flow / Total Cash Invested) × 100</li>
+        <li><strong>GRM</strong> = Purchase Price / Annual Gross Rent</li>
+        <li><strong>1% Rule</strong>: Monthly Rent ≥ 1% of Purchase Price</li>
+        <li><strong>Depreciation Benefit</strong> = ((Purchase Price × (1 − Land %)) / 27.5) × Marginal Rate</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Built by <strong>DarnOsint</strong> &mdash;
+        <a href="https://github.com/DarnOsint/us-rental-yield-calculator" target="_blank" rel="noopener">GitHub</a>
+        &mdash; MIT License &mdash; Not financial advice.
+      </p>
+      <p class="donate-footer">
+        Support: BTC <code>bc1pzwa89e05x3ym25729tdduc0t77ktpe2xf24mwlw6ryamx3dz6v9q478eul</code> &nbsp;|&nbsp;
+        SOL <code>DScse4Skd1JpW3sc7RrdMeJdZVkUpXw6X98B28Uv9Gmp</code>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
